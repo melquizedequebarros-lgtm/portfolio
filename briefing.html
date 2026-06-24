@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Briefing para solicitação de orçamento — Melqui Designer." />
+  <title>Briefing | Melqui Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="briefing-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="assets/logo-horizontal.png" alt="Melqui Designer" /></a>
+    <nav class="nav"><a href="index.html#servicos">Serviços</a><a href="index.html#portfolio">Portfólio</a><a href="index.html#processo">Processo</a></nav>
+    <a class="btn btn-primary" href="index.html">Voltar ao site</a>
+  </header>
+
+  <main class="section briefing-hero">
+    <div class="container form-wrap">
+      <div class="section-head narrow">
+        <span class="eyebrow">Briefing estratégico</span>
+        <h1>Solicitação de orçamento</h1>
+        <p>Responda com o máximo de clareza possível. Suas respostas ajudam a entender o nível do projeto, prioridade, escopo e melhor caminho de execução.</p>
+      </div>
+
+      <form class="briefing-form" action="mailto:melquizedequebarros@gmail.com" method="post" enctype="text/plain">
+        <fieldset>
+          <legend>1. Sobre você</legend>
+          <label>Nome completo<input name="nome" type="text" required></label>
+          <label>E-mail<input name="email" type="email" required></label>
+          <label>WhatsApp<input name="whatsapp" type="tel" required></label>
+          <label>Cargo ou função na empresa<input name="cargo" type="text"></label>
+          <label>Como me encontrou?<select name="origem"><option>Instagram</option><option>LinkedIn</option><option>Google</option><option>Indicação</option><option>Behance</option><option>Outro</option></select></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Tipo de projeto</legend>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="servico" value="Identidade Visual"> Identidade Visual</label>
+            <label><input type="checkbox" name="servico" value="Rebranding"> Rebranding</label>
+            <label><input type="checkbox" name="servico" value="Brandbook"> Brandbook / Brandkit</label>
+            <label><input type="checkbox" name="servico" value="Tráfego Pago"> Tráfego Pago</label>
+            <label><input type="checkbox" name="servico" value="Social Media"> Social Media / Conteúdo</label>
+            <label><input type="checkbox" name="servico" value="Websites"> Site / Landing Page</label>
+            <label><input type="checkbox" name="servico" value="Apresentação Comercial"> Apresentação Comercial</label>
+            <label><input type="checkbox" name="servico" value="Consultoria"> Consultoria Estratégica</label>
+          </div>
+          <label>Explique brevemente o que você precisa<textarea name="necessidade" rows="4" required></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Sobre a empresa</legend>
+          <label>Nome da empresa<input name="empresa" type="text" required></label>
+          <label>Segmento de atuação<input name="segmento" type="text" required></label>
+          <label>Cidade/Estado<input name="cidade" type="text"></label>
+          <label>Tempo de mercado<select name="tempo"><option>Ainda não lançou</option><option>Até 1 ano</option><option>1 a 3 anos</option><option>3 a 10 anos</option><option>Mais de 10 anos</option></select></label>
+          <label>Produtos ou serviços principais<textarea name="produtos" rows="3"></textarea></label>
+          <label>Principal diferencial da empresa<textarea name="diferencial" rows="3"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Objetivo e posicionamento</legend>
+          <label>Qual é o principal objetivo deste projeto?<select name="objetivo"><option>Criar uma marca nova</option><option>Reposicionar uma marca existente</option><option>Aumentar vendas</option><option>Melhorar percepção de valor</option><option>Profissionalizar a comunicação</option><option>Preparar a marca para anúncios</option></select></label>
+          <label>Quem é o cliente ideal da empresa?<textarea name="cliente_ideal" rows="3"></textarea></label>
+          <label>Quais 3 palavras devem definir a marca?<input name="palavras_marca" type="text" placeholder="Ex.: moderna, confiável, premium"></label>
+          <label>O que a marca NÃO deve transmitir?<textarea name="nao_transmitir" rows="3"></textarea></label>
+          <label>Cite referências de marcas/perfis que você admira<textarea name="referencias" rows="3"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>5. Presença digital e marketing</legend>
+          <label>Quais canais sua empresa usa hoje?<input name="canais" type="text" placeholder="Instagram, WhatsApp, site, Google, marketplace..."></label>
+          <label>Você já investe em anúncios?<select name="anuncios"><option>Não</option><option>Sim, Meta Ads</option><option>Sim, Google Ads</option><option>Sim, Meta e Google</option><option>Já investi, mas parei</option></select></label>
+          <label>Faixa de investimento mensal em marketing<select name="investimento"><option>Ainda não definido</option><option>Até R$ 500</option><option>R$ 500 a R$ 1.500</option><option>R$ 1.500 a R$ 5.000</option><option>Acima de R$ 5.000</option></select></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>6. Prazos e orçamento</legend>
+          <label>Quando deseja iniciar?<select name="inicio"><option>Imediatamente</option><option>Nos próximos 15 dias</option><option>Em até 30 dias</option><option>Ainda estou pesquisando</option></select></label>
+          <label>Existe prazo final importante?<input name="prazo" type="text" placeholder="Ex.: lançamento, evento, campanha..."></label>
+          <label>Faixa de orçamento disponível<select name="orcamento"><option>Ainda não definido</option><option>Até R$ 1.500</option><option>R$ 1.500 a R$ 3.500</option><option>R$ 3.500 a R$ 7.500</option><option>Acima de R$ 7.500</option></select></label>
+          <label>Como você saberá que este projeto foi um sucesso?<textarea name="sucesso" rows="4"></textarea></label>
+        </fieldset>
+
+        <button class="btn btn-primary form-button" type="submit">Enviar briefing</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
