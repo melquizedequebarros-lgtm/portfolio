@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ideavante · Edição Zero · Janeiro de 2027</title>
+<meta name="description" content="Ideavante, a revista gratuita de quem empreende na prática. Edição Zero: 2027, o ano em que a IA deixa de ser teste.">
+<meta property="og:title" content="Ideavante · Edição Zero">
+<meta property="og:description" content="2027: o ano em que a IA deixa de ser teste. A revista gratuita de quem empreende na prática.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/img/ideavante-icone-violeta.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/stPageFlip.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#leitor">Pular para a revista</a>
+
+<header class="topo">
+  <div class="wrap topo__in">
+    <img src="assets/img/ideavante-horizontal-branco.svg" alt="Ideavante" class="topo__logo" width="172" height="27">
+    <nav aria-label="Principal">
+      <a href="#leitor">Ler a edição</a>
+      <a href="#sobre">Sobre</a>
+      <a class="btn btn--lima btn--sm js-cadastro" href="#cadastro">Receber a próxima</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__txt">
+        <p class="selo">Edição Zero · Janeiro de 2027 · Gratuita</p>
+        <h1>2027: o ano em que a IA deixa de ser teste</h1>
+        <p class="hero__dek">A revista de quem empreende na prática. Notícias do Brasil e do mundo com fonte, análises sobre marketing, branding, design e IA, e uma ação que cabe em uma hora.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--lima" href="#leitor">Ler a edição</a>
+          <a class="btn btn--linha" href="assets/pdf/ideavante-edicao-zero.pdf" download>Baixar em PDF</a>
+        </div>
+        <p class="hero__aviso">Versão de teste. A sua opinião decide a próxima edição.</p>
+      </div>
+      <img class="hero__capa" src="assets/img/capa.jpg" alt="Capa da Edição Zero da Ideavante: 2027, o ano em que a IA deixa de ser teste" width="420" height="594">
+    </div>
+  </section>
+
+  <section id="leitor" class="leitor" aria-labelledby="leitor-titulo">
+    <div class="wrap">
+      <h2 id="leitor-titulo" class="sec-titulo">Folheie a edição</h2>
+      <p class="leitor__dica">Arraste o canto da página, use as setas abaixo ou as setas do teclado.</p>
+    </div>
+    <div class="leitor__palco">
+      <div id="revista" class="revista" aria-live="polite"></div>
+      <p id="leitor-erro" class="leitor__erro" hidden>Não foi possível abrir o modo de folhear. As páginas estão listadas abaixo.</p>
+    </div>
+    <div class="wrap leitor__ctrl">
+      <button type="button" class="btn btn--linha" id="ant" aria-label="Página anterior">← Anterior</button>
+      <span id="contador" class="leitor__contador">Capa</span>
+      <button type="button" class="btn btn--linha" id="prox" aria-label="Próxima página">Próxima →</button>
+    </div>
+    <div class="wrap leitor__pdf">
+      <a class="btn btn--lima" href="assets/pdf/ideavante-edicao-zero.pdf" download>Baixar a edição em PDF (0,5 MB)</a>
+      <p>Leia sem internet, imprima o checklist e mande para quem empreende.</p>
+    </div>
+    <noscript>
+      <div class="wrap estatico">
+        <p>O modo de folhear precisa de JavaScript. Veja as páginas abaixo.</p>
+      </div>
+    </noscript>
+    <div id="estatico" class="wrap estatico" hidden></div>
+  </section>
+
+  <section id="sobre" class="sobre">
+    <div class="wrap sobre__grid">
+      <div>
+        <h2 class="sec-titulo">Por que a Ideavante existe</h2>
+        <p>Informação para empreender nunca faltou. Falta tempo para separar o que é fato do que é barulho, e um caminho claro do que fazer com ele. A Ideavante é mensal, gratuita e escrita por Melqui, especialista em branding, marketing e IA aplicada.</p>
+      </div>
+      <div class="sobre__regras">
+        <h3>Como checamos</h3>
+        <ul>
+          <li>Todo número tem fonte e data.</li>
+          <li>Opinião leva a etiqueta “Análise” e a assinatura do autor.</li>
+          <li>Notícias de outros veículos são resumidas com palavras nossas e creditadas.</li>
+          <li>Errou? A correção sai na edição seguinte.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="cadastro" class="cadastro">
+    <div class="wrap cadastro__in">
+      <h2 class="sec-titulo">Receba a edição de fevereiro primeiro</h2>
+      <p>O cadastro é feito num formulário externo e pede só o seu e-mail. Você pode sair da lista quando quiser.</p>
+      <a id="btn-cadastro" class="btn btn--lima" href="#cadastro" rel="noopener noreferrer">Quero receber</a>
+      <p id="cadastro-breve" class="cadastro__breve" hidden>O cadastro abre em breve.</p>
+      <p class="cadastro__priv">Ao se cadastrar, você concorda com a <a href="privacidade.html">política de privacidade</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape__in">
+    <img src="assets/img/ideavante-horizontal-branco.svg" alt="Ideavante" width="130" height="21">
+    <p>© 2027 Ideavante · Por Melqui · <a href="privacidade.html">Privacidade</a> · <a id="email-contato" href="#">Contato</a></p>
+    <p class="rodape__credito">Imagem de capa ilustrativa gerada por IA.</p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/page-flip.browser.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
