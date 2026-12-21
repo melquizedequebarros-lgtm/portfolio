@@ -1107,7 +1107,7 @@ document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("clic
 <script type="module">
 /* Fita de trabalhos: three.js, rolagem controla tudo (adaptado da referência Vante) */
 const track=document.getElementById("trabalhos"),stage=document.getElementById("rb-stage");
-const killRibbon=()=>{track.style.display="none"};
+const killRibbon=()=>{track.style.display="none";document.querySelectorAll('a[href="#trabalhos"]').forEach(l=>l.setAttribute("href","#projetos"));if(location.hash==="#trabalhos")document.getElementById("projetos").scrollIntoView()};
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)killRibbon();
 else (async()=>{
 let THREE;
