@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Revista Melqui · Edição 01</title>
+<meta name="description" content="Folheie a Revista Melqui: projetos comentados de branding, conteúdo e IA, um ensaio e os quatro pilares da marca.">
+<link rel="canonical" href="https://melquizedeque.com.br/revistas/melqui/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Revista Melqui · Edição 01">
+<meta property="og:description" content="Folheie a Revista Melqui: projetos comentados de branding, conteúdo e IA, um ensaio e os quatro pilares da marca.">
+<meta property="og:url" content="https://melquizedeque.com.br/revistas/melqui/">
+<meta property="og:image" content="https://melquizedeque.com.br/revistas/melqui/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2020CC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -340 1242 1242'%3E%3Cpath fill='%232020CC' d='M0 282H98L372 0H470V282H372L98 564H0Z M472 282H570L846 0H944V282H846L570 564H472Z M944 282H1042V564H944Z'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..800;1,62..125,300..800&display=swap">
+<style>
+/* Layout: palco neutro com a revista centralizada; páginas em proporção 3:4, tudo dimensionado em em a partir da altura da página */
+:root{
+  /* cores da marca (fixas nas páginas) */
+  --blue:#2020CC; --blue-2:#2E2EDB; --ink:#1E1E1C; --paper:#FFFFFF; --g1:#878787; --g2:#B3B3B3;
+  /* palco (acompanha o tema) */
+  --bg:#E6E6EE; --fg:#1E1E1C; --muted:#6E6E7A; --line:#CFCFDB; --btn:#FFFFFF;
+  --sans:"Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121218;--fg:#F1F1F5;--muted:#9C9CAB;--line:#2C2C38;--btn:#1E1E28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121218;--fg:#F1F1F5;--muted:#9C9CAB;--line:#2C2C38;--btn:#1E1E28;color-scheme:dark}
+
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 6px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none}
+.brand svg{width:34px;height:auto;color:var(--blue)}
+:root[data-theme="dark"] .brand svg{color:#6F6FFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand svg{color:#6F6FFF}}
+.brand b{font-weight:400;font-size:20px;letter-spacing:-.03em}
+.issue{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right}
+
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-block:8px}
+.holder{flex:none;transition:transform .7s cubic-bezier(.645,.045,.355,1);filter:drop-shadow(0 14px 28px rgba(10,10,40,.22))}
+.book{user-select:none;-webkit-user-select:none}
+.page{overflow:hidden;background:var(--paper)}
+.page .pg::after{content:"";position:absolute;inset:0;pointer-events:none}
+.page.--left .pg::after{background:linear-gradient(to left,rgba(0,0,0,.18),rgba(0,0,0,.04) 5%,transparent 12%)}
+.page.--right .pg::after{background:linear-gradient(to right,rgba(0,0,0,.18),rgba(0,0,0,.04) 5%,transparent 12%)}
+.holder.portrait .page .pg::after{background:linear-gradient(to right,rgba(0,0,0,.12),transparent 6%)}
+
+.controls{display:flex;align-items:center;justify-content:center;gap:10px;padding-block:6px 16px;flex-wrap:wrap}
+.ctl{font:inherit;font-size:13px;color:var(--fg);background:var(--btn);border:1px solid var(--line);border-radius:999px;height:40px;min-width:40px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.ctl:hover:not(:disabled){border-color:var(--blue)}
+.ctl:disabled{opacity:.35;cursor:default}
+.ctl:focus-visible,.pg button:focus-visible,.pg a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ctl svg{width:16px;height:16px}
+.ctl.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.ctl.primary:hover:not(:disabled){background:#1818A8}
+.note{font-size:12px;color:var(--muted);flex-basis:100%;text-align:center;min-height:0}
+.note:empty{display:none}
+.count{min-width:118px;text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- PÁGINAS ---------- */
+.pg{position:absolute;inset:0;display:flex;flex-direction:column;padding:2.3em 2.1em 3.1em;font-size:calc(var(--ph) / 34);line-height:1.45;font-family:var(--sans);text-align:left}
+.pg.blue{background:var(--blue);color:#fff}
+.pg.black{background:var(--ink);color:#fff}
+.pg.white{background:var(--paper);color:var(--ink)}
+.eyebrow{font-size:.52em;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.white .eyebrow{color:var(--blue)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:1em}
+.h2{font-size:2.05em;font-weight:600;font-stretch:88%;line-height:1;letter-spacing:-.025em;margin:.45em 0 .5em;text-wrap:balance}
+.lede{font-size:.82em;line-height:1.4;margin:0 0 .9em;font-weight:500}
+.p{font-size:.66em;line-height:1.55;margin:0 0 .8em;max-width:34em}
+.white .p{color:#3A3A38}
+.dim{opacity:.72}
+.folio{position:absolute;left:2.1em;right:2.1em;bottom:1.25em;display:flex;justify-content:space-between;font-size:.46em;letter-spacing:.14em;text-transform:uppercase;opacity:.55;font-variant-numeric:tabular-nums}
+.sym{display:block;fill:currentColor}
+
+/* capa */
+.cover .sym.big{position:absolute;width:30em;right:-9em;bottom:4.2em;color:var(--blue-2)}
+.cover .top{position:relative;display:flex;justify-content:space-between}
+.mast{position:relative;font-size:6.1em;font-weight:400;letter-spacing:-.05em;line-height:.9;margin:.12em 0 0 -.04em}
+.tagline{position:relative;font-size:.62em;letter-spacing:.06em;margin-top:.4em;opacity:.85}
+.cover .head{position:relative;margin-top:auto;font-size:1.85em;font-weight:600;font-stretch:85%;line-height:1.02;letter-spacing:-.02em;max-width:9em}
+.lines{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.9em;margin-top:1.3em;padding-top:.8em;border-top:1px solid rgba(255,255,255,.35)}
+.lines div{font-size:.5em;line-height:1.35}
+.lines b{display:block;font-size:1.1em;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.3em}
+
+/* sumário */
+.toc{display:flex;flex-direction:column;margin-top:.4em}
+.toc button{all:unset;cursor:pointer;display:grid;grid-template-columns:2.4em 1fr auto;align-items:baseline;gap:.6em;padding:.52em 0;border-bottom:1px solid #E4E4EA;font-size:.72em}
+.toc button:hover span:nth-child(2){color:var(--blue)}
+.toc .n{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.toc .k{font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:var(--g1)}
+
+/* placeholder de imagem */
+.ph{position:relative;margin:0;background:#EDEDF7;display:flex;align-items:center;justify-content:center;flex:1;min-height:5em;overflow:hidden}
+.ph .sym{width:42%;color:#D9D9F0}
+.ph figcaption{position:absolute;left:.9em;bottom:.7em;font-size:.44em;letter-spacing:.14em;text-transform:uppercase;color:#7A7A9A}
+.black .ph{background:#2A2A28}.black .ph .sym{color:#3A3A38}.black .ph figcaption{color:#8A8A86}
+.photo{display:block;width:100%;flex:1;min-height:0;object-fit:cover}
+
+/* projeto */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.1em;margin-top:1em}
+.two .eyebrow{display:block;margin-bottom:.4em}
+.two .p{font-size:.6em;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.9em}
+.tags span{font-size:.46em;letter-spacing:.12em;text-transform:uppercase;padding:.45em .8em;border:1px solid currentColor;border-radius:999px;opacity:.75}
+
+/* aberturas de seção */
+.opener .num{font-size:9em;font-weight:300;font-stretch:70%;line-height:.8;letter-spacing:-.04em;margin-top:auto}
+.opener .h2{font-size:3em;margin:.2em 0 .25em}
+.blocks{display:grid;grid-template-columns:repeat(6,1fr);gap:.35em;margin-top:1.2em}
+.blocks i{aspect-ratio:1;background:rgba(255,255,255,.14)}
+.blocks i.on{background:#fff}
+
+/* artigo */
+.drop::first-letter{float:left;font-size:3.5em;line-height:.82;font-weight:600;color:var(--blue);margin:.06em .1em 0 0}
+.quote{font-size:1.15em;font-weight:600;font-stretch:88%;line-height:1.15;color:var(--blue);border-top:2px solid var(--blue);padding-top:.5em;margin:.4em 0 .9em;letter-spacing:-.01em}
+
+/* pilares */
+.grid4{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.45em;margin-top:.4em}
+.grid4 div{padding:1em;display:flex;flex-direction:column;justify-content:flex-end}
+.grid4 b{font-size:1.25em;font-weight:600;font-stretch:88%;letter-spacing:-.02em}
+.grid4 span{font-size:.56em;line-height:1.4;margin-top:.35em}
+.c-blue{background:var(--blue);color:#fff}.c-ink{background:var(--ink);color:#fff}.c-g{background:#EEEEF4;color:var(--ink)}
+
+/* contracapa */
+.contact{display:flex;flex-direction:column;gap:.55em;margin-top:.6em}
+.contact div{font-size:.78em;font-variant-numeric:tabular-nums}
+.contact small{display:block;font-size:.62em;letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin-bottom:.15em}
+.contact a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.seal{width:8.5em;height:8.5em}
+.sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto}
+.wm{display:flex;align-items:center;gap:.6em}
+.wm .sym{width:2.6em;color:var(--blue)}
+.wm b{font-size:1.5em;font-weight:400;letter-spacing:-.04em;line-height:1}
+.wm small{display:block;font-size:.5em;opacity:.7;margin-top:.2em}
+
+@media (prefers-reduced-motion: reduce){.holder{transition:none!important}}
+
+/* figuras das páginas de projeto */
+.fig{position:relative;margin:0;flex:1;min-height:5em;overflow:hidden;background:#EDEDF7;display:flex;align-items:center;justify-content:center}
+.cap-e{height:86%;aspect-ratio:2/3;background:var(--blue);color:#fff;padding:.9em .85em;display:flex;flex-direction:column;box-shadow:0 .8em 1.6em -.6em rgba(10,10,40,.5)}
+.cap-e small{font-size:.36em;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.cap-e b{margin-top:auto;font-size:.92em;font-weight:600;font-stretch:88%;line-height:1.06;letter-spacing:-.02em}
+.cap-e span{font-size:.4em;margin-top:.9em;opacity:.8}
+.mkt{padding:.9em;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:.3em;align-items:stretch}
+.mkt i{font-style:normal;background:#fff;color:var(--blue);display:flex;align-items:flex-end;padding:.6em;font-size:.44em;font-weight:600;letter-spacing:.04em}
+.mkt i:nth-child(7n+1){background:var(--blue);color:#fff}
+.hrs{background:var(--blue);color:#fff;justify-content:flex-start;align-items:flex-end;padding:1em}
+.hrs b{font-size:7em;font-weight:300;font-stretch:70%;line-height:.8;letter-spacing:-.04em}
+.hrs span{font-size:.66em;line-height:1.35;margin:0 0 .3em 1em}
+.voltar{font-size:13px;color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--btn);border-radius:999px;height:40px;padding:0 14px;display:inline-flex;align-items:center}
+.voltar:hover{border-color:var(--blue)}.voltar:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+a.ctl{text-decoration:none}
+@media(max-width:480px){.issue{display:none}}
+</style>
+</head>
+<body>
+
+<!-- símbolo oficial Melqui -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m" viewBox="0 0 1042 564"><path d="M0 282H98L372 0H470V282H372L98 564H0Z M472 282H570L846 0H944V282H846L570 564H472Z M944 282H1042V564H944Z"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="gut">
+    <a class="voltar" href="../../revistas.html">← Revistas</a>
+    <a class="brand" href="../../index.html" aria-label="Melqui, voltar ao portfólio">
+      <svg class="sym" viewBox="0 0 1042 564" aria-hidden="true"><use href="#m"/></svg><b>Melqui</b>
+    </a>
+    <div class="issue">Revista · Edição 01</div>
+  </header>
+
+  <main class="stage gut" id="stage">
+    <div class="holder" id="holder"><div class="book" id="book"></div></div>
+  </main>
+
+  <nav class="controls gut" aria-label="Navegação da revista">
+    <button class="ctl" id="prev" aria-label="Página anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button>
+    <div class="count" id="count">Capa</div>
+    <button class="ctl" id="next" aria-label="Próxima página"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button>
+    <button class="ctl" id="toToc">Sumário</button>
+    <a class="ctl primary" href="https://wa.me/5581995454948?text=Ol%C3%A1%2C%20Melqui!%20Quero%20receber%20a%20Revista%20Melqui." target="_blank" rel="noopener">Receber a edição</a>
+  </nav>
+</div>
+
+<!--
+  CONTEÚDO DA REVISTA
+  Cada <section class="pg"> é uma página, na ordem de leitura. Use quantidade par de páginas.
+  Cores de fundo: class="pg white" | "pg blue" | "pg black".
+  Para usar imagem real, troque <figure class="ph">…</figure> por <img class="photo" src="URL-ou-data:..." alt="...">.
+  Links do sumário: data-go = índice da página (a capa é 0).
+-->
+<div id="pages" hidden>
+
+  <!-- 0 · CAPA -->
+  <section class="pg blue cover" data-nofolio>
+    <svg class="sym big" viewBox="0 0 1042 564" aria-hidden="true"><use href="#m"/></svg>
+    <div class="top"><span class="eyebrow">Revista</span><span class="eyebrow">Edição 01 · 2026</span></div>
+    <div class="mast">Melqui</div>
+    <div class="tagline">IA aplicada aos negócios</div>
+    <div class="head">Design que se explica. IA que trabalha.</div>
+    <div class="lines">
+      <div><b>Portfólio</b>Cinco projetos de branding, conteúdo e IA</div>
+      <div><b>Ensaio</b>Acesso não é competência</div>
+      <div><b>Pilares</b>IA, branding, marketing e design</div>
+    </div>
+  </section>
+
+  <!-- 1 · CARTA -->
+  <section class="pg white">
+    <span class="eyebrow">Carta do editor</span>
+    <h2 class="h2">Por que uma revista</h2>
+    <p class="lede">Portfólio costuma mostrar só a peça pronta. Aqui você vê também o raciocínio por trás dela.</p>
+    <p class="p">Em cada projeto, conto qual era o problema da marca, quais decisões de design foram tomadas e onde a inteligência artificial entrou para acelerar o trabalho.</p>
+    <p class="p">A cada edição, reúno projetos recentes, ensaios sobre branding e IA aplicada aos negócios, e métodos que uso no dia a dia com empresas e equipes de marketing.</p>
+    <p class="p">Boa leitura.</p>
+    <div style="margin-top:auto">
+      <div style="font-size:1.4em;letter-spacing:-.04em">Melqui</div>
+      <div class="p dim" style="margin:0">Melquizedeque Barros, designer e gestor de marketing</div>
+    </div>
+  </section>
+
+  <!-- 2 · SUMÁRIO -->
+  <section class="pg white">
+    <span class="eyebrow">Sumário</span>
+    <h2 class="h2">Nesta edição</h2>
+    <div class="toc">
+      <button data-go="3"><span class="n">04</span><span>Quem assina</span><span class="k">Perfil</span></button>
+      <button data-go="4"><span class="n">05</span><span>Portfólio</span><span class="k">Seção</span></button>
+      <button data-go="5"><span class="n">06</span><span>Compreendida, escolhida, lembrada</span><span class="k">Ebook</span></button>
+      <button data-go="6"><span class="n">07</span><span>Preparados para a IA</span><span class="k">Ebook</span></button>
+      <button data-go="7"><span class="n">08</span><span>Desdobra</span><span class="k">App</span></button>
+      <button data-go="8"><span class="n">09</span><span>Manual de Gestão de Marketing</span><span class="k">Método</span></button>
+      <button data-go="9"><span class="n">10</span><span>IA para arquitetos</span><span class="k">Treinamento</span></button>
+      <button data-go="11"><span class="n">12</span><span>Acesso não é competência</span><span class="k">Ensaio</span></button>
+      <button data-go="12"><span class="n">13</span><span>Os quatro pilares</span><span class="k">Marca</span></button>
+      <button data-go="13"><span class="n">14</span><span>Contato</span><span class="k">Fim</span></button>
+    </div>
+  </section>
+
+  <!-- 3 · QUEM ASSINA -->
+  <section class="pg black">
+    <span class="eyebrow dim">Perfil</span>
+    <h2 class="h2">Quem assina</h2>
+    <img class="photo" style="max-height:9em" src="../../img/melqui-3.jpg" alt="Cartões de visita da marca Melqui">
+    <p class="p" style="margin-top:1em">Melquizedeque Barros, o Melqui, trabalha com marketing e design em Pernambuco. Em quase uma década, passou da direção de arte à coordenação e à gestão de marketing, sempre perto da marca e do resultado comercial.</p>
+    <p class="p">Hoje une branding e inteligência artificial para ajudar empresas médias e corporativas a comunicar melhor e produzir com mais velocidade.</p>
+    <div class="tags" style="color:#fff"><span>Branding</span><span>Design</span><span>Marketing</span><span>IA</span></div>
+  </section>
+
+  <!-- 4 · ABERTURA PORTFÓLIO -->
+  <section class="pg blue opener">
+    <span class="eyebrow">Seção</span>
+    <div class="blocks"><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i></div>
+    <div class="num">05</div>
+    <h2 class="h2">Portfólio</h2>
+    <p class="p">Cinco projetos, do conceito à entrega: editoriais, produto digital, método de gestão e treinamento.</p>
+  </section>
+
+  <!-- 5 · PROJETO 01 -->
+  <section class="pg white">
+    <div class="row"><span class="eyebrow">Ebook · Branding</span><span class="eyebrow">01 / 05</span></div>
+    <h2 class="h2">Compreendida, escolhida, lembrada</h2>
+    <figure class="fig" aria-hidden="true"><div class="cap-e"><small>Ebook</small><b>Compreendida, escolhida, lembrada</b><span>Melquizedeque Barros</span></div></figure>
+    <div class="two">
+      <div><span class="eyebrow">Desafio</span><p class="p">Mostrar a empresários que branding e design são investimento, com linguagem simples e exemplos do dia a dia.</p></div>
+      <div><span class="eyebrow">Entrega</span><p class="p">Ebook em duas edições, executiva e completa, com projeto editorial próprio e estratégia de distribuição.</p></div>
+    </div>
+    <div class="tags"><span>Editorial</span><span>Branding</span><span>Conteúdo</span></div>
+  </section>
+
+  <!-- 6 · PROJETO 02 -->
+  <section class="pg white">
+    <div class="row"><span class="eyebrow">Ebook · IA</span><span class="eyebrow">02 / 05</span></div>
+    <h2 class="h2">Preparados para a IA</h2>
+    <figure class="fig" aria-hidden="true"><div class="cap-e"><small>Ebook</small><b>Preparados para a IA</b><span>Melquizedeque Barros</span></div></figure>
+    <div class="two">
+      <div><span class="eyebrow">Desafio</span><p class="p">Explicar para profissionais e empresas por que liberar ferramentas de IA não basta sem capacitação.</p></div>
+      <div><span class="eyebrow">Entrega</span><p class="p">Ebook nas versões Essencial e Completa, com chamada para palestra e treinamento.</p></div>
+    </div>
+    <div class="tags"><span>Editorial</span><span>IA</span><span>Educação</span></div>
+  </section>
+
+  <!-- 7 · PROJETO 03 -->
+  <section class="pg white">
+    <div class="row"><span class="eyebrow">Produto digital</span><span class="eyebrow">03 / 05</span></div>
+    <h2 class="h2">Desdobra</h2>
+    <img class="photo" src="../../img/app-desdobra-1.jpg" alt="Tela do app Desdobra no computador e no celular">
+    <div class="two">
+      <div><span class="eyebrow">Desafio</span><p class="p">Adaptar a peça principal de uma campanha para dezenas de formatos consome horas de trabalho repetitivo.</p></div>
+      <div><span class="eyebrow">Entrega</span><p class="p">App web que desdobra o KV em vários formatos e dimensões, pensado para uso diário.</p></div>
+    </div>
+    <div class="tags"><span>App web</span><span>Design</span><span>Automação</span></div>
+  </section>
+
+  <!-- 8 · PROJETO 04 -->
+  <section class="pg white">
+    <div class="row"><span class="eyebrow">Método · Gestão</span><span class="eyebrow">04 / 05</span></div>
+    <h2 class="h2">Manual de Gestão de Marketing</h2>
+    <figure class="fig mkt" aria-hidden="true"><i>MKT-01</i><i>MKT-02</i><i>MKT-03</i><i>MKT-04</i><i>MKT-05</i><i>MKT-06</i><i>MKT-07</i><i>MKT-08</i><i>MKT-09</i><i>MKT-10</i><i>MKT-11</i><i>MKT-12</i><i>MKT-13</i><i>MKT-14</i><i>MKT-15</i><i>MKT-16</i><i>MKT-17</i><i>MKT-18</i><i>MKT-19</i><i>MKT-20</i></figure>
+    <div class="two">
+      <div><span class="eyebrow">Desafio</span><p class="p">Organizar a rotina de um departamento de marketing para que ela funcione sem depender de uma só pessoa.</p></div>
+      <div><span class="eyebrow">Entrega</span><p class="p">Vinte procedimentos, de MKT-01 a MKT-20, aplicáveis a empresas de qualquer segmento.</p></div>
+    </div>
+    <div class="tags"><span>Gestão</span><span>Processos</span><span>Liderança</span></div>
+  </section>
+
+  <!-- 9 · PROJETO 05 -->
+  <section class="pg white">
+    <div class="row"><span class="eyebrow">Treinamento</span><span class="eyebrow">05 / 05</span></div>
+    <h2 class="h2">IA para arquitetos</h2>
+    <figure class="fig hrs" aria-hidden="true"><b>10h</b><span>de treinamento,<br>do briefing à apresentação</span></figure>
+    <div class="two">
+      <div><span class="eyebrow">Desafio</span><p class="p">Levar a IA para a rotina de escritórios de arquitetura, do briefing à apresentação para o cliente.</p></div>
+      <div><span class="eyebrow">Entrega</span><p class="p">Treinamento de 10 horas com aplicações práticas e exercícios sobre projetos reais.</p></div>
+    </div>
+    <div class="tags"><span>Treinamento</span><span>IA</span><span>Arquitetura</span></div>
+  </section>
+
+  <!-- 10 · ABERTURA ENSAIO -->
+  <section class="pg black opener">
+    <span class="eyebrow dim">Ensaio</span>
+    <div class="num" style="color:var(--blue)">IA</div>
+    <h2 class="h2">Acesso não é competência</h2>
+    <p class="p dim">Por Melqui</p>
+  </section>
+
+  <!-- 11 · ARTIGO -->
+  <section class="pg white">
+    <span class="eyebrow">Ensaio</span>
+    <p class="p drop" style="margin-top:1em">Nos últimos anos, quase toda empresa liberou alguma ferramenta de IA para o time. A assinatura chegou antes do método, e o resultado aparece rápido: textos genéricos, imagens que não conversam com a marca e a sensação de que a tecnologia não entrega o que prometeu.</p>
+    <p class="p">O problema raramente é a ferramenta. Falta repertório para pedir bem, critério para avaliar o que volta e processo para encaixar a IA no fluxo real de trabalho.</p>
+    <div class="quote">Ferramenta se compra. Competência se constrói.</div>
+    <p class="p">Capacitar é ensinar a pensar com a IA: definir o objetivo, dar contexto e revisar com o olhar de quem conhece o negócio. É assim que o acesso vira resultado.</p>
+  </section>
+
+  <!-- 12 · PILARES -->
+  <section class="pg white">
+    <span class="eyebrow">Marca</span>
+    <h2 class="h2">Os quatro pilares</h2>
+    <div class="grid4">
+      <div class="c-blue"><b>IA</b><span>Agentes, automações e treinamentos aplicados ao trabalho.</span></div>
+      <div class="c-ink"><b>Branding</b><span>Marcas fáceis de entender, escolher e lembrar.</span></div>
+      <div class="c-g"><b>Marketing</b><span>Gestão, rotina e métricas para equipes enxutas.</span></div>
+      <div class="c-blue"><b>Design</b><span>Peças, editoriais e sistemas visuais consistentes.</span></div>
+    </div>
+  </section>
+
+  <!-- 13 · CONTRACAPA -->
+  <section class="pg black" data-nofolio>
+    <span class="eyebrow dim">Contato</span>
+    <h2 class="h2" style="font-size:2.6em">Vamos conversar.</h2>
+    <div class="contact">
+      <div><small>WhatsApp</small>81 99545-4948</div>
+      <div><small>E-mail</small>melquizedequebarros@gmail.com</div>
+      <div><small>Site</small><a href="https://melquizedeque.com.br/">www.melquizedeque.com.br</a></div>
+    </div>
+    <div class="sign">
+      <div class="wm"><svg class="sym" viewBox="0 0 1042 564"><use href="#m"/></svg><div><b>Melqui</b><small>IA aplicada aos negócios</small></div></div>
+      <svg class="seal" viewBox="0 0 200 200" aria-label="Selo Melqui">
+        <defs><path id="ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+        <circle cx="100" cy="100" r="97" fill="#2020CC"/>
+        <text fill="#fff" font-family="Archivo, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.2"><textPath href="#ring" textLength="462" lengthAdjust="spacing">DESIGN - MARKETING - MELQUIZEDEQUE - BRANDING - INTELIGÊNCIA ARTIFICIAL -</textPath></text>
+        <svg x="64" y="81" width="72" height="39" viewBox="0 0 1042 564"><use href="#m" fill="#fff"/></svg>
+      </svg>
+    </div>
+  </section>
+
+</div>
+
+<script src="../page-flip.browser.js"></script>
+<script>
+(function(){
+  const stage=document.getElementById('stage'), holder=document.getElementById('holder'), bookEl=document.getElementById('book');
+  const src=[...document.querySelectorAll('#pages > .pg')];
+  const N=src.length, RATIO=0.75, MINW=260;
+  const $prev=document.getElementById('prev'), $next=document.getElementById('next'), $count=document.getElementById('count');
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // numeração automática
+  src.forEach((p,i)=>{ if(!p.hasAttribute('data-nofolio')){ const f=document.createElement('div'); f.className='folio';
+    f.innerHTML='<span>Revista Melqui · Edição 01</span><span>'+String(i+1).padStart(2,'0')+'</span>'; p.appendChild(f);} });
+
+  // páginas: capa e contracapa rígidas, miolo flexível (curva ao virar)
+  const els=src.map((p,i)=>{ const d=document.createElement('div'); d.className='page';
+    d.dataset.density=(i===0||i===N-1)?'hard':'soft'; d.appendChild(p.cloneNode(true)); bookEl.appendChild(d); return d; });
+
+  function size(){
+    const r=stage.getBoundingClientRect(), cs=getComputedStyle(stage);
+    const aw=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    const ah=r.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    const sp=Math.min(aw/2, ah*RATIO);
+    let w, pw;
+    if(aw>=720 && sp>=MINW){ pw=Math.floor(sp); w=pw*2; }
+    else { pw=Math.floor(Math.min(aw, ah*RATIO, MINW*2-1)); w=pw; }
+    holder.style.width=w+'px';
+    holder.style.setProperty('--ph',Math.floor(pw/RATIO)+'px');
+  }
+  size();
+
+  if(!window.St||!St.PageFlip){ $count.textContent='Não foi possível carregar a revista'; return; }
+
+  const alvo=/^#p(\d{1,2})$/.exec(location.hash), inicio=alvo?Math.max(0,Math.min(N-1,alvo[1]-1)):0;
+  const pf=new St.PageFlip(bookEl,{
+    startPage:inicio,
+    width:600,height:800,size:'stretch',minWidth:MINW,maxWidth:4000,minHeight:300,maxHeight:6000,
+    autoSize:true,showCover:true,usePortrait:true,drawShadow:true,maxShadowOpacity:.45,
+    flippingTime:reduce?200:1100,showPageCorners:true,mobileScrollSupport:false,swipeDistance:30,clickEventForward:true
+  });
+  pf.loadFromHTML(els);
+
+  const land=()=>pf.getOrientation()==='landscape';
+  function shift(i){
+    let s=0; if(land()){ if(i===0) s=-25; else if(i>=N-1) s=25; }
+    holder.style.transform='translateX('+s+'%)';
+  }
+  function update(){
+    const i=pf.getCurrentPageIndex();
+    holder.classList.toggle('portrait',!land());
+    shift(i);
+    let label;
+    if(i===0) label='Capa';
+    else if(i>=N-1) label='Contracapa';
+    else if(land()){ const l=i%2===1?i:i-1; label='Páginas '+(l+1)+'–'+(l+2)+' de '+N; }
+    else label='Página '+(i+1)+' de '+N;
+    $count.textContent=label;
+    $prev.disabled=i===0; $next.disabled=i>=N-1 || (land() && i>=N-2 && N%2===1);
+  }
+  function go(target){
+    target=Math.max(0,Math.min(N-1,target));
+    shift(target);
+    pf.flip(target,'bottom');
+  }
+  pf.on('init',update); pf.on('flip',update); pf.on('changeOrientation',update);
+
+  $next.addEventListener('click',()=>{ const i=pf.getCurrentPageIndex(); if(i===0) shift(1); pf.flipNext('bottom'); });
+  $prev.addEventListener('click',()=>{ const i=pf.getCurrentPageIndex(); if(i>=N-1) shift(N-2); pf.flipPrev('bottom'); });
+  document.getElementById('toToc').addEventListener('click',()=>go(2));
+  document.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); go(+g.dataset.go); } });
+  document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') $next.click(); else if(e.key==='ArrowLeft') $prev.click(); });
+
+  let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ size(); pf.update(); update(); },80); });
+  update();
+})();
+</script>
+
+</body></html>

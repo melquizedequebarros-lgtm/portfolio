@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ideavante · Prévia da Edição Zero</title>
+<meta name="description" content="Folheie a prévia da Ideavante, a revista gratuita de quem empreende na prática. Edição Zero, janeiro de 2027.">
+<link rel="canonical" href="https://melquizedeque.com.br/revistas/ideavante/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ideavante · Prévia da Edição Zero">
+<meta property="og:description" content="Folheie a prévia da Ideavante, a revista gratuita de quem empreende na prática. Edição Zero, janeiro de 2027.">
+<meta property="og:url" content="https://melquizedeque.com.br/revistas/ideavante/">
+<meta property="og:image" content="https://melquizedeque.com.br/revistas/ideavante/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="ideavante-icone-violeta.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..700;1,600&display=swap">
+<style>
+:root{--vio:#7D39EB;--lima:#C6FF33;--bg:#0B0B0F;--fg:#fff;--muted:#A9A9B8;--line:#33333F;--btn:#17171F;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Archivo","Helvetica Neue",Arial,sans-serif;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 6px}
+header img{display:block;height:22px;width:auto}
+.issue{font-size:12px;color:var(--muted);text-align:right}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-block:8px}
+.holder{flex:none;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.book{user-select:none;-webkit-user-select:none}
+.page{overflow:hidden;background:#fff}
+.pg{position:absolute;inset:0}.pg img{display:block;width:100%;height:100%}
+.page .pg::after{content:"";position:absolute;inset:0;pointer-events:none}
+.page.--left .pg::after{background:linear-gradient(to left,rgba(0,0,0,.16),rgba(0,0,0,.03) 5%,transparent 12%)}
+.page.--right .pg::after{background:linear-gradient(to right,rgba(0,0,0,.16),rgba(0,0,0,.03) 5%,transparent 12%)}
+.fim{background:#000;color:#fff;font-size:calc(var(--ph)/34);padding:2.6em;display:flex;flex-direction:column}
+.fim img{width:9em;height:auto}
+.fim h2{font-size:2.3em;font-weight:400;line-height:1.05;letter-spacing:-.03em;margin:auto 0 .5em;text-wrap:balance}
+.fim p{font-size:.85em;line-height:1.5;margin:0 0 1.6em;color:#D8D8E0;text-wrap:pretty}
+.fim a{align-self:flex-start;background:var(--lima);color:#000;font-weight:600;font-size:.85em;text-decoration:none;border-radius:99px;padding:.8em 1.4em}
+.fim small{font-size:.55em;color:var(--muted);margin-top:auto}
+.controls{display:flex;align-items:center;justify-content:center;gap:10px;padding-block:6px 16px;flex-wrap:wrap}
+.ctl,.voltar{font:400 13px/1 inherit;font-family:inherit;font-size:13px;color:var(--fg);background:var(--btn);border:1px solid var(--line);border-radius:999px;height:40px;min-width:40px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;transition:border-color .3s}
+.ctl:hover:not(:disabled),.voltar:hover{border-color:var(--lima)}.ctl:disabled{opacity:.35;cursor:default}
+.ctl.primary{background:var(--lima);border-color:var(--lima);color:#000;font-weight:600}
+.ctl svg{width:16px;height:16px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lima);outline-offset:2px}
+.count{min-width:118px;text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:480px){.issue{display:none}}
+@media(prefers-reduced-motion:reduce){.holder{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="gut">
+    <a class="voltar" href="../../revistas.html">← Revistas</a>
+    <img src="ideavante-horizontal-branco.svg" alt="Ideavante" width="172" height="27">
+    <div class="issue">Prévia da Edição Zero · janeiro de 2027</div>
+  </header>
+  <main class="stage gut" id="stage"><div class="holder" id="holder"><div class="book" id="book"></div></div></main>
+  <nav class="controls gut" aria-label="Navegação da revista">
+    <button class="ctl" id="prev" aria-label="Página anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button>
+    <div class="count" id="count">Capa</div>
+    <button class="ctl" id="next" aria-label="Próxima página"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button>
+    <a class="ctl primary" href="https://wa.me/5581995454948?text=Ol%C3%A1%2C%20Melqui!%20Quero%20receber%20a%20Edi%C3%A7%C3%A3o%20Zero%20da%20Ideavante." target="_blank" rel="noopener">Quero a Edição Zero</a>
+  </nav>
+</div>
+<!-- Só entram aqui as páginas já fechadas. Quando a edição estiver pronta, acrescente as outras na ordem (total par). -->
+<div id="pages" hidden>
+  <section class="pg" data-nofolio><img src="paginas/1.webp" width="840" height="1188" alt="Capa: 2027, o ano em que a IA deixa de ser teste." draggable="false"></section>
+  <section class="pg" data-nofolio><img src="paginas/2.webp" width="840" height="1188" alt="Matéria de capa: os 4 níveis de autonomia da IA e o checklist Sua regra de IA em 1 página." draggable="false"></section>
+  <section class="pg" data-nofolio><img src="paginas/3.webp" width="840" height="1188" alt="Análise: 5 tendências para quem vende, cria e comunica em 2027." draggable="false"></section>
+  <section class="pg" data-nofolio><img src="paginas/4.webp" width="840" height="1188" alt="Análise: quatro caminhos para ganhar com o digital em qualquer área." draggable="false"></section>
+  <section class="pg" data-nofolio><img src="paginas/5.webp" width="840" height="1188" alt="Checklist: seu janeiro em 1 hora." draggable="false"></section>
+  <section class="pg fim" data-nofolio><img src="ideavante-horizontal-branco.svg" alt="Ideavante"><h2>Esta é a prévia. A edição completa sai em janeiro.</h2><p>A Ideavante é gratuita. Peça a Edição Zero e receba quando ela for publicada.</p><a href="https://wa.me/5581995454948?text=Ol%C3%A1%2C%20Melqui!%20Quero%20receber%20a%20Edi%C3%A7%C3%A3o%20Zero%20da%20Ideavante." target="_blank" rel="noopener">Quero a Edição Zero</a><small>Ideavante é uma marca independente, criada e assinada por Melquizedeque Barros.</small></section>
+</div>
+<script src="../page-flip.browser.js"></script>
+<script>
+(function(){
+  const stage=document.getElementById('stage'), holder=document.getElementById('holder'), bookEl=document.getElementById('book');
+  const src=[...document.querySelectorAll('#pages > .pg')];
+  const N=src.length, RATIO=840/1188, MINW=260;
+  const $prev=document.getElementById('prev'), $next=document.getElementById('next'), $count=document.getElementById('count');
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // numeração automática
+  src.forEach((p,i)=>{ if(!p.hasAttribute('data-nofolio')){ const f=document.createElement('div'); f.className='folio';
+    f.textContent=''; p.appendChild(f);} });
+
+  // páginas: capa e contracapa rígidas, miolo flexível (curva ao virar)
+  const els=src.map((p,i)=>{ const d=document.createElement('div'); d.className='page';
+    d.dataset.density=(i===0||i===N-1)?'hard':'soft'; d.appendChild(p.cloneNode(true)); bookEl.appendChild(d); return d; });
+
+  function size(){
+    const r=stage.getBoundingClientRect(), cs=getComputedStyle(stage);
+    const aw=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    const ah=r.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    const sp=Math.min(aw/2, ah*RATIO);
+    let w, pw;
+    if(aw>=720 && sp>=MINW){ pw=Math.floor(sp); w=pw*2; }
+    else { pw=Math.floor(Math.min(aw, ah*RATIO, MINW*2-1)); w=pw; }
+    holder.style.width=w+'px';
+    holder.style.setProperty('--ph',Math.floor(pw/RATIO)+'px');
+  }
+  size();
+
+  if(!window.St||!St.PageFlip){ $count.textContent='Não foi possível carregar a revista'; return; }
+
+  const alvo=/^#p(\d{1,2})$/.exec(location.hash), inicio=alvo?Math.max(0,Math.min(N-1,alvo[1]-1)):0;
+  const pf=new St.PageFlip(bookEl,{
+    startPage:inicio,
+    width:840,height:1188,size:'stretch',minWidth:MINW,maxWidth:4000,minHeight:300,maxHeight:6000,
+    autoSize:true,showCover:true,usePortrait:true,drawShadow:true,maxShadowOpacity:.45,
+    flippingTime:reduce?200:1100,showPageCorners:true,mobileScrollSupport:false,swipeDistance:30,clickEventForward:true
+  });
+  pf.loadFromHTML(els);
+
+  const land=()=>pf.getOrientation()==='landscape';
+  function shift(i){
+    let s=0; if(land()){ if(i===0) s=-25; else if(i>=N-1) s=25; }
+    holder.style.transform='translateX('+s+'%)';
+  }
+  function update(){
+    const i=pf.getCurrentPageIndex();
+    holder.classList.toggle('portrait',!land());
+    shift(i);
+    let label;
+    if(i===0) label='Capa';
+    else if(i>=N-1) label='Contracapa';
+    else if(land()){ const l=i%2===1?i:i-1; label='Páginas '+(l+1)+'–'+(l+2)+' de '+N; }
+    else label='Página '+(i+1)+' de '+N;
+    $count.textContent=label;
+    $prev.disabled=i===0; $next.disabled=i>=N-1 || (land() && i>=N-2 && N%2===1);
+  }
+  function go(target){
+    target=Math.max(0,Math.min(N-1,target));
+    shift(target);
+    pf.flip(target,'bottom');
+  }
+  pf.on('init',update); pf.on('flip',update); pf.on('changeOrientation',update);
+
+  $next.addEventListener('click',()=>{ const i=pf.getCurrentPageIndex(); if(i===0) shift(1); pf.flipNext('bottom'); });
+  $prev.addEventListener('click',()=>{ const i=pf.getCurrentPageIndex(); if(i>=N-1) shift(N-2); pf.flipPrev('bottom'); });
+    document.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); go(+g.dataset.go); } });
+  document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') $next.click(); else if(e.key==='ArrowLeft') $prev.click(); });
+
+  let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ size(); pf.update(); update(); },80); });
+  update();
+})();
+</script>
+</body>
+</html>

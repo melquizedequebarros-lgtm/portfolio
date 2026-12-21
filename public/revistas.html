@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Revistas · Melqui</title>
-<meta name="claude:search" content="Página com as duas revistas do autor: a Revista Melqui, sobre branding, IA e marketing, e a Ideavante, revista independente para quem empreende. Cada uma mostra a capa, as páginas para folhear num leitor em tela cheia e um botão para receber a edição pelo WhatsApp.">
+<meta name="claude:search" content="Página com as duas revistas do autor: a Revista Melqui, sobre branding, IA e marketing, e a Ideavante, revista independente para quem empreende. Cada uma mostra a capa, um link para folhear a revista em pageflip e um botão para receber a edição pelo WhatsApp.">
 <meta name="description" content="Revistas de Melquizedeque Barros (Melqui): Revista Melqui e Ideavante.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +90,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
 <style>
 .mag{padding-block:80px}
 .mag .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
-.cover-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.cover-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;position:relative}
 .cover-btn img{display:block;width:100%;height:auto;box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border-radius:2px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .cover-btn:hover img{transform:translateY(-6px) rotate(-.6deg)}
 .cover-btn span{position:absolute;left:16px;bottom:16px;font:600 13px var(--display);padding:8px 14px;border-radius:999px}
@@ -108,11 +108,11 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
 .btns{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}
 .btns a,.btns button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:4px;font:700 14px var(--display);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:filter .2s ease,background .2s ease,color .2s ease}
 .strip{grid-column:1/-1;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 14px;margin-top:8px}
-.strip button{flex:0 0 auto;width:150px;padding:0;border:0;background:none;cursor:zoom-in;scroll-snap-align:start;text-align:left;color:inherit}
+.strip a{text-decoration:none;flex:0 0 auto;width:150px;padding:0;border:0;background:none;cursor:pointer;scroll-snap-align:start;text-align:left;color:inherit}
 .strip img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 12px 24px -16px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.strip button:hover img{transform:translateY(-4px)}
+.strip a:hover img{transform:translateY(-4px)}
 .strip small{display:block;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-@media (max-width:820px){.mag{padding-block:56px}.mag .wrap{grid-template-columns:1fr;gap:32px}.cover-btn{max-width:360px}.inside{grid-template-columns:1fr}.strip button{width:120px}}
+@media (max-width:820px){.mag{padding-block:56px}.mag .wrap{grid-template-columns:1fr;gap:32px}.cover-btn{max-width:360px}.inside{grid-template-columns:1fr}.strip a{width:120px}}
 
 /* Revista Melqui: azul da marca */
 .m-melqui{background:#2020CC;color:#FFFFFF}
@@ -141,7 +141,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
 
 <section class="mag m-melqui" id="revista-melqui" aria-labelledby="t-rm">
   <div class="wrap">
-    <button type="button" class="cover-btn" data-mag="melqui" data-i="0" aria-label="Folhear a Revista Melqui"><img src="img/revista-melqui-1.jpg" alt="Capa da Revista Melqui, edição 01" width="875" height="1167" loading="lazy"><span>Folhear →</span></button>
+    <a class="cover-btn" href="revistas/melqui/" aria-label="Folhear a Revista Melqui"><img src="img/revista-melqui-1.jpg" alt="Capa da Revista Melqui, edição 01" width="875" height="1167" loading="lazy"><span>Folhear →</span></a>
     <div class="meta">
       <p class="kick">Edição 01 · 2026</p>
       <h2 id="t-rm">Revista Melqui</h2>
@@ -155,7 +155,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
       </ul>
       <div class="btns">
         <a class="b1" href="https://wa.me/5581995454948?text=Ol%C3%A1%2C%20Melqui!%20Quero%20receber%20a%20Revista%20Melqui." target="_blank" rel="noopener">Quero receber a edição →</a>
-        <button type="button" class="b2" data-mag="melqui" data-i="0">Folhear aqui</button>
+        <a class="b2" href="revistas/melqui/">Folhear a revista</a>
       </div>
     </div>
     <div class="strip" id="strip-melqui" aria-label="Páginas da Revista Melqui"></div>
@@ -164,7 +164,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
 
 <section class="mag m-av" id="ideavante" aria-labelledby="t-av">
   <div class="wrap">
-    <button type="button" class="cover-btn" data-mag="av" data-i="0" aria-label="Folhear a Ideavante"><img src="img/ideavante-1.jpg" alt="Capa da Ideavante, Edição Zero, janeiro de 2027" width="840" height="1188" loading="lazy"><span>Folhear →</span></button>
+    <a class="cover-btn" href="revistas/ideavante/" aria-label="Folhear a Ideavante"><img src="img/ideavante-1.jpg" alt="Capa da Ideavante, Edição Zero, janeiro de 2027" width="840" height="1188" loading="lazy"><span>Folhear →</span></a>
     <div class="meta">
       <p class="kick">Edição Zero · janeiro de 2027 · gratuita</p>
       <h2 id="t-av"><em>ideavante</em></h2>
@@ -178,7 +178,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
       </ul>
       <div class="btns">
         <a class="b1" href="https://wa.me/5581995454948?text=Ol%C3%A1%2C%20Melqui!%20Quero%20receber%20a%20Edi%C3%A7%C3%A3o%20Zero%20da%20Ideavante." target="_blank" rel="noopener">Quero a Edição Zero →</a>
-        <button type="button" class="b2" data-mag="av" data-i="0">Folhear a prévia</button>
+        <a class="b2" href="revistas/ideavante/">Folhear a prévia</a>
       </div>
       <p class="note">Ideavante é uma marca independente, criada e assinada por Melquizedeque Barros. A prévia mostra algumas páginas da edição em fechamento.</p>
     </div>
@@ -186,25 +186,6 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
   </div>
 </section>
 
-<style>
-.reader{position:fixed;inset:0;z-index:50;background:rgba(6,6,10,.94);display:grid;grid-template-rows:auto minmax(0,1fr) auto;
-  padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:max(12px,env(safe-area-inset-bottom,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));color:#FFFFFF}
-.r-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 6px 10px}
-.r-top b{font-weight:500;font-size:16px}
-.r-top span{font-family:var(--mono);font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
-.r-stage{display:flex;justify-content:center;align-items:center;min-height:0;gap:10px}
-.r-stage img{max-height:100%;max-width:100%;height:auto;width:auto;object-fit:contain;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);animation:rIn .35s ease both}
-@keyframes rIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
-.r-ctl{display:flex;justify-content:center;gap:10px;padding-top:12px}
-.r-ctl button,.r-top button{min-width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#FFFFFF;font:500 18px var(--display);cursor:pointer;padding:0 18px}
-.r-ctl button:hover,.r-top button:hover{background:#FFFFFF;color:#0B0B0D}
-.r-ctl button:disabled{opacity:.3;cursor:default;background:transparent;color:#FFFFFF}
-</style>
-<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="r-title">
-  <div class="r-top"><div><b id="r-title"></b> <span id="r-count"></span></div><button type="button" id="r-close" aria-label="Fechar leitor">×</button></div>
-  <div class="r-stage"><img id="r-img" alt=""></div>
-  <div class="r-ctl"><button type="button" id="r-prev" aria-label="Página anterior">←</button><button type="button" id="r-next" aria-label="Próxima página">→</button></div>
-</div>
 </main>
 
 <style>
@@ -222,31 +203,17 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
 <script>
 {
   document.getElementById("yr").textContent=new Date().getFullYear();
+  // [imagem, legenda, página na revista]
   const MAGS={
-    melqui:{name:"Revista Melqui · Edição 01",pages:[
-      ["revista-melqui-1.jpg","Capa"],["revista-melqui-2.jpg","Carta do editor"],["revista-melqui-3.jpg","Sumário"],["revista-melqui-4.jpg","Portfólio"],
-      ["revista-melqui-5.jpg","Ensaio"],["revista-melqui-6.jpg","Ensaio"],["revista-melqui-7.jpg","Os quatro pilares"],["revista-melqui-8.jpg","Contato"]]},
-    av:{name:"Ideavante · Edição Zero",pages:[
-      ["ideavante-1.jpg","Capa"],["ideavante-2.jpg","Matéria de capa"],["ideavante-3.jpg","Tendências 2027"],["ideavante-4.jpg","Empreender"],["ideavante-5.jpg","Checklist"]]}
+    melqui:{url:"revistas/melqui/",pages:[
+      ["revista-melqui-1.jpg","Capa",1],["revista-melqui-2.jpg","Carta do editor",2],["revista-melqui-3.jpg","Sumário",3],["revista-melqui-4.jpg","Portfólio",5],
+      ["revista-melqui-5.jpg","Ensaio",11],["revista-melqui-6.jpg","Ensaio",12],["revista-melqui-7.jpg","Os quatro pilares",13],["revista-melqui-8.jpg","Contato",14]]},
+    av:{url:"revistas/ideavante/",pages:[
+      ["ideavante-1.jpg","Capa",1],["ideavante-2.jpg","Matéria de capa",2],["ideavante-3.jpg","Tendências 2027",3],["ideavante-4.jpg","Empreender",4],["ideavante-5.jpg","Checklist",5]]}
   };
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   for(const [k,m] of Object.entries(MAGS)){
-    document.getElementById("strip-"+k).innerHTML=m.pages.map(([f,l],i)=>`<button type="button" data-mag="${k}" data-i="${i}" aria-label="Abrir página: ${esc(l)}"><img src="img/${f}" alt="" loading="lazy"><small>${String(i+1).padStart(2,"0")} · ${esc(l)}</small></button>`).join("");
+    document.getElementById("strip-"+k).innerHTML=m.pages.map(([f,l,p],i)=>`<a href="${m.url}#p${p}" aria-label="Abrir na revista: ${l}"><img src="img/${f}" alt="" loading="lazy"><small>${String(i+1).padStart(2,"0")} · ${l}</small></a>`).join("");
   }
-  const rd=document.getElementById("reader"),img=document.getElementById("r-img"),title=document.getElementById("r-title"),count=document.getElementById("r-count"),prev=document.getElementById("r-prev"),next=document.getElementById("r-next");
-  let cur=null,idx=0,last=null;
-  function show(){const m=MAGS[cur],[f,l]=m.pages[idx];img.src="img/"+f;img.alt=`${m.name}, ${l}`;title.textContent=m.name;count.textContent=`${idx+1} / ${m.pages.length}`;prev.disabled=idx===0;next.disabled=idx===m.pages.length-1;
-    const n=m.pages[idx+1];if(n){const pre=new Image();pre.src="img/"+n[0]}}
-  function open(k,i){cur=k;idx=i;last=document.activeElement;show();rd.hidden=false;document.body.style.overflow="hidden";next.focus()}
-  function close(){rd.hidden=true;document.body.style.overflow="";if(last)last.focus()}
-  document.addEventListener("click",e=>{const b=e.target.closest("[data-mag]");if(b)open(b.dataset.mag,+b.dataset.i)});
-  prev.addEventListener("click",()=>{if(idx>0){idx--;show()}});
-  next.addEventListener("click",()=>{if(idx<MAGS[cur].pages.length-1){idx++;show()}});
-  document.getElementById("r-close").addEventListener("click",close);
-  rd.addEventListener("click",e=>{if(e.target===rd||e.target.classList.contains("r-stage"))close()});
-  addEventListener("keydown",e=>{if(rd.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")next.click();if(e.key==="ArrowLeft")prev.click()});
-  let x0=null;rd.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
-  rd.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)(dx<0?next:prev).click();x0=null});
 }
 </script>
 </body>
