@@ -170,7 +170,7 @@ footer a:hover{color:var(--fg)}
     const card=b=>`<article class="book">${cover(b)}<div class="book-meta">
       <div class="book-top"><span class="k">${esc(b.kind)}</span>${b.badge?`<span class="badge${b.free?" free":""}">${esc(b.badge)}</span>`:""}</div>
       <h2>${esc(b.title)}</h2><p>${esc(b.desc)}</p><span class="fmt">${esc(b.meta)}</span>
-      <a class="go${b.free?" main":""}" href="${wa(b)}" target="_blank" rel="noopener">${esc(cta(b))} →</a></div></article>`;
+      ${b.page?`<a class="go main" href="${esc(b.page)}">Conhecer o livro →</a>`:`<a class="go${b.free?" main":""}" href="${wa(b)}" target="_blank" rel="noopener">${esc(cta(b))} →</a>`}</div></article>`;
     function render(tab){
       tabsEl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",String(x.dataset.tab===tab)));
       const lines=tab==="todos"?ORDER:[tab];

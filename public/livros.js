@@ -1,5 +1,5 @@
 /* Estante Melqui: fonte única dos livros e ebooks, usada pela página de livros e pela vitrine do portfólio.
-   Para incluir um livro novo, acrescente um objeto em BOOKS. line: negocios | fe | poesia */
+   Para incluir um livro novo, acrescente um objeto em BOOKS. line: negocios | fe | poesia. page: endereço da página própria do livro, se houver */
 (function(){
 const WA="5581995454948";
 const LINES={
@@ -28,7 +28,7 @@ const BOOKS=[
   meta:"12 módulos",badge:"Em produção",soon:true},
  {id:"origem",line:"fe",kind:"Livro",title:"O Design Começou em Deus",sub:"Deus como o primeiro Designer",
   desc:"Uma leitura do design a partir da criação, com princípios, ferramentas e casos reais para quem trabalha criando.",
-  meta:"Livro + Workbook ORIGEM",badge:"Lançamento em janeiro de 2027",soon:true},
+  meta:"Livro + Workbook ORIGEM",badge:"Lançamento em janeiro de 2027",soon:true,page:"livros/o-design-comecou-em-deus/"},
  {id:"fe-vencer",line:"fe",kind:"Livro",title:"Fé para Vencer",sub:"Declarações de fé",
   desc:"Declarações de fé para os dias que pedem confiança, cura, paz e provisão.",meta:"Livro"},
  {id:"alinhar",line:"fe",kind:"Livro",title:"A.L.I.N.H.A.R",sub:"A disciplina da linguagem cristã",
