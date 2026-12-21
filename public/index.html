@@ -384,14 +384,10 @@ footer{padding-block:28px;display:flex;justify-content:space-between;gap:16px;fl
   position:relative;min-height:max(640px,100svh);margin-top:calc(-1 * var(--hh,64px));
   display:flex;align-items:flex-end;background:var(--vh-bg);color:var(--vh-ink);overflow:hidden;isolation:isolate}
 .vh-stage{position:absolute;inset:0;z-index:0}
-.vh-canvas,.vh-spline{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vh-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vh-canvas{cursor:grab;touch-action:pan-y;transition:opacity .8s ease}
 .vh-canvas.dragging{cursor:grabbing}
-.vh-spline{opacity:0;pointer-events:none;transition:opacity 1.2s ease}
 .vh-tint{position:absolute;inset:0;background:var(--vh-blue);mix-blend-mode:hue;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
-.vhero.spline-on .vh-spline{opacity:1;pointer-events:auto}
-.vhero.spline-on .vh-tint{opacity:1}
-.vhero.spline-on .vh-canvas{opacity:0;pointer-events:none}
 .vh-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(to top,rgba(7,7,12,.94) 0%,rgba(7,7,12,.6) 30%,rgba(7,7,12,0) 60%),
              linear-gradient(to right,rgba(7,7,12,.72) 0%,rgba(7,7,12,0) 55%),rgba(0,0,0,.16)}
@@ -500,7 +496,6 @@ html.anim.go header .hdr-cta{animation:vhLiftIn .55s cubic-bezier(.25,.8,.3,1) .
   <div class="vhero" id="vhero">
     <div class="vh-stage">
       <canvas class="vh-canvas" id="vh-canvas" role="img" aria-label="Globo terrestre em matriz de pontos azuis que gira e reage ao ponteiro do mouse"></canvas>
-      <canvas class="vh-spline" id="vh-spline" aria-hidden="true"></canvas>
       <div class="vh-tint" aria-hidden="true"></div>
     </div>
     <div class="vh-shade" aria-hidden="true"></div>
@@ -956,7 +951,7 @@ try{const s=localStorage.getItem("pf-filter");if(s)setFilter(s)}catch(e){}
 })();
 
 
-/* Abertura: globo interativo em matriz de pontos (e cena 3D do Spline quando o domínio permitir) */
+/* Abertura: globo interativo em matriz de pontos */
 (function(){
   const hero=document.getElementById("vhero"),cv=document.getElementById("vh-canvas"),header=document.querySelector("header");
   if(!hero||!cv)return;
@@ -1082,18 +1077,6 @@ try{const s=localStorage.getItem("pf-filter");if(s)setFilter(s)}catch(e){}
   if("IntersectionObserver" in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;run()}).observe(hero);
   document.addEventListener("visibilitychange",run);
   run();
-
-  /* Cena 3D do Spline (interage com o mouse). Carrega no seu domínio; se o navegador ou o host bloquear, o globo continua. */
-  const SCENE="https://prod.spline.design/Slk6b8kz3LRlKiyk/scene.splinecode";
-  if(!reduce){
-    const go=async()=>{try{
-      const m=await import("https://cdn.jsdelivr.net/npm/@splinetool/runtime@2.0.82/build/runtime.js");
-      const app=new m.Application(document.getElementById("vh-spline"));
-      await app.load(SCENE);
-      hero.classList.add("spline-on");stopped=true;cancelAnimationFrame(raf);
-    }catch(e){}};
-    if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",()=>setTimeout(go,300));
-  }
 })();
 
 document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",()=>{
